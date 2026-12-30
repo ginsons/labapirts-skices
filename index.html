@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="lv" data-theme="nature">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABA PIRTS — 3 modernās dizaina skices &amp; Rezervācijas kalendārs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #ffffff;
+      --surface-alt: #efe9de;
+      --text: #1c2420;
+      --text-muted: #58635d;
+      --accent: #c88a4b;
+      --accent-hover: #b17538;
+      --accent-contrast: #ffffff;
+      --primary: #1e352b;
+      --primary-soft: rgba(30, 53, 43, 0.08);
+      --border: rgba(28, 36, 32, 0.1);
+      --hero-bg: linear-gradient(135deg, #162a22 0%, #243e33 55%, #3b3022 100%);
+      --hero-text: #ffffff;
+      --heading-font: 'Cormorant Garamond', Georgia, serif;
+      --body-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(20, 32, 26, 0.08);
+    }
+
+    html[data-theme="brand"] {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-alt: #f4efe3;
+      --text: #1c1c1a;
+      --text-muted: #62605a;
+      --accent: #e5a93b;
+      --accent-hover: #cf9326;
+      --accent-contrast: #1c1c1a;
+      --primary: #1c1c1a;
+      --primary-soft: rgba(229, 169, 59, 0.16);
+      --border: rgba(28, 28, 26, 0.1);
+      --hero-bg: linear-gradient(135deg, #faf8f4 0%, #f5eedb 100%);
+      --hero-text: #1c1c1a;
+      --heading-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(28, 28, 26, 0.07);
+    }
+
+    html[data-theme="resort"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f3f4f2;
+      --text: #18201c;
+      --text-muted: #5a6560;
+      --accent: #234236;
+      --accent-hover: #193128;
+      --accent-contrast: #ffffff;
+      --primary: #c97a40;
+      --primary-soft: rgba(35, 66, 54, 0.09);
+      --border: rgba(24, 32, 28, 0.11);
+      --hero-bg: linear-gradient(135deg, #1b2f28 0%, #2c473b 50%, #524234 100%);
+      --hero-text: #ffffff;
+      --heading-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --radius: 14px;
+      --shadow: 0 16px 40px rgba(18, 28, 24, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body-font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Demo Style Switcher Bar */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #121715;
+      color: #f4f5f4;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .demo-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+    .demo-badge {
+      background: #e5a93b;
+      color: #161816;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .theme-pill {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06);
+      color: #e6eae8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .theme-pill:hover { background: rgba(255,255,255,0.14); }
+    .theme-pill.active {
+      background: #ffffff;
+      color: #121715;
+      border-color: #ffffff;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Site Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 50px;
+      z-index: 80;
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 18px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .lang-switch span {
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-switch span.active {
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .phone-link {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border-color: currentColor;
+      color: inherit;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 78px 0 92px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(229, 169, 59, 0.22), transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(74, 138, 102, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      margin-bottom: 18px;
+    }
+    html[data-theme="brand"] .eyebrow {
+      background: var(--primary-soft);
+      border-color: rgba(229, 169, 59, 0.4);
+      color: #8c5e0c;
+    }
+    .hero h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.015em;
+    }
+    .hero p.lead {
+      font-size: 17px;
+      opacity: 0.9;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .stat-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    html[data-theme="brand"] .stat-chip {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-visual-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 24px;
+      color: #ffffff;
+    }
+    html[data-theme="brand"] .hero-visual-card {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .visual-scene {
+      border-radius: 16px;
+      height: 220px;
+      background: linear-gradient(160deg, #1f3b2e 0%, #314f3d 48%, #7b532f 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .visual-scene svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.35;
+    }
+    .scene-caption {
+      position: relative;
+      z-index: 2;
+    }
+    .scene-caption strong { display: block; font-size: 16px; }
+    .scene-caption span { font-size: 12.5px; opacity: 0.88; }
+    .quick-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    html[data-theme="brand"] .metric-box {
+      background: var(--surface-alt);
+    }
+    .metric-box strong { display: block; font-size: 18px; font-weight: 800; }
+    .metric-box small { font-size: 11.5px; opacity: 0.82; }
+
+    /* Quick Availability Bar (highlighted in Resort style, clean in all) */
+    .quick-bar-wrap {
+      margin-top: -38px;
+      position: relative;
+      z-index: 10;
+    }
+    .quick-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      font-family: var(--heading-font);
+      font-size: clamp(30px, 3.6vw, 42px);
+      line-height: 1.12;
+      font-weight: 700;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 520px;
+      font-size: 15px;
+    }
+
+    /* Facility Cards */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-media {
+      height: 165px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      position: relative;
+    }
+    .m-pirts { background: linear-gradient(135deg, #273e30, #5b452e); }
+    .m-viesu { background: linear-gradient(135deg, #3a342c, #7b5d3b); }
+    .m-melna { background: linear-gradient(135deg, #202322, #4d3b2b); }
+    .m-kubls { background: linear-gradient(135deg, #1d3c42, #385a48); }
+    .card-tag {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .card-price {
+      align-self: flex-end;
+      background: rgba(16, 22, 19, 0.72);
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-body h3 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .card-body p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Interactive Booking Calendar Module */
+    .booking-section {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .addon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .cal-header h3 { font-size: 19px; font-weight: 700; }
+    .cal-nav { display: flex; gap: 6px; }
+    .cal-nav button {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+    .day {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .day:hover:not(.booked):not(.empty) {
+      border-color: var(--accent);
+      background: var(--primary-soft);
+    }
+    .day.available {
+      background: rgba(45, 134, 89, 0.08);
+      border-color: rgba(45, 134, 89, 0.28);
+    }
+    .day.booked {
+      background: #eceeed;
+      color: #9ba39e;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      border-color: transparent;
+    }
+    .day.selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      transform: scale(1.04);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .day.empty { border: none; background: transparent; cursor: default; }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+    .dot-free { background: rgba(45, 134, 89, 0.25); border: 1px solid rgba(45, 134, 89, 0.6); }
+    .dot-busy { background: #dcdfdd; }
+    .dot-sel { background: var(--accent); }
+
+    .extras-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .extra-check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .summary-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .toast {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #1f4d36;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    footer {
+      background: #151c18;
+      color: #d9dfd9;
+      padding: 52px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+    footer h4 { color: #ffffff; margin-bottom: 12px; font-size: 15px; }
+    footer p, footer a {
+      color: #aeb8b1;
+      font-size: 13.5px;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 7px;
+    }
+    footer a:hover { color: #ffffff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #8b968f;
+    }
+
+    /* Sketch Gallery + Lightbox */
+    .sketches-section {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 58px 0 64px;
+    }
+    .sketches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .sketch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease;
+    }
+    .sketch-card:hover { transform: translateY(-4px); }
+    .sketch-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #1a211e;
+    }
+    .sketch-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .sketch-card:hover .sketch-thumb-wrap img { transform: scale(1.03); }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(18, 23, 21, 0.78);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .sketch-info {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .sketch-info h3 { font-size: 17px; font-weight: 700; }
+    .sketch-info p { font-size: 13.5px; color: var(--text-muted); flex: 1; }
+    .sketch-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 12.5px;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(12, 16, 14, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1200px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+    }
+    .lightbox-caption {
+      color: #f1f4f2;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #141917;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .booking-grid, .footer-grid, .sketches-grid { grid-template-columns: 1fr; }
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .quick-bar { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .cards-4, .quick-bar, .extras-list { grid-template-columns: 1fr; }
+      .phone-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Presentation Switcher -->
+  <div class="demo-bar">
+    <div class="demo-bar-title">
+      <span class="demo-badge">Interaktīvs prototips</span>
+      <span>www.labapirts.lv — pārslēdz 3 dizaina virzienus dzīvajā:</span>
+    </div>
+    <div class="theme-pills" role="group" aria-label="Dizaina stili">
+      <button class="theme-pill active" data-set-theme="nature">1. Gaujas Dabas Siltums</button>
+      <button class="theme-pill" data-set-theme="brand">2. Mūsdienīgā Laba Pirts</button>
+      <button class="theme-pill" data-set-theme="resort">3. Kūrorts &amp; Ātrā Rezervācija</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">LP</span>
+        <span>LABA PIRTS</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#skices">3 Dizaina skices</a></li>
+        <li><a href="#piedavajums">Piedāvājums</a></li>
+        <li><a href="#kalendars">Rezervācijas kalendārs</a></li>
+        <li><a href="#kontakti">Kontakti</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <span class="active">LV</span><span>EN</span><span>RU</span>
+        </div>
+        <a class="phone-link" href="tel:+37129455225">📞 +371 29455225</a>
+        <a class="btn btn-accent" href="#kalendars">Rezervēt</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">🌲 Kadaga, Ādažu novads • 20 km no Rīgas • Gaujas krastā</div>
+        <h1 id="heroTitle">Atpūtas komplekss un pirts rituāli Gaujas krastā</h1>
+        <p class="lead">
+          Priežu meža miers kāzām, svinībām līdz 50 viesiem un mierīgai nedēļas nogales atpūtai. Pirts māja ar baseinu, 8 numuriņi, autentiska Melnā pirts, kubls un Pompeji picu krāsns.
+        </p>
+        <div class="hero-stats">
+          <span class="stat-chip">👥 Līdz 50 viesiem ar nakšņošanu</span>
+          <span class="stat-chip">🛏️ 8 numuriņi + Jaunlaulāto lukss</span>
+          <span class="stat-chip">🔥 Melnā pirts, Kubls &amp; Baseins</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#kalendars">Pārbaudīt brīvos datumus</a>
+          <a class="btn btn-outline" href="#piedavajums">Apskatīt piedāvājumu</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-card">
+        <div class="visual-scene">
+          <svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,170 Q100,140 200,165 T400,155 L400,220 L0,220 Z" fill="#0d1c15"/>
+            <polygon points="70,165 92,80 114,165" fill="#10251c"/>
+            <polygon points="110,168 138,60 166,168" fill="#0c1d16"/>
+            <polygon points="280,165 305,72 330,165" fill="#10251c"/>
+            <rect x="175" y="108" width="90" height="58" rx="4" fill="#2a1d14"/>
+            <polygon points="165,112 220,72 275,112" fill="#1d140e"/>
+            <rect x="195" y="126" width="18" height="18" rx="2" fill="#f5b851"/>
+            <rect x="227" y="126" width="18" height="18" rx="2" fill="#f5b851"/>
+          </svg>
+          <div class="scene-caption">
+            <strong>Bērzu gatve 11, Kadaga</strong>
+            <span>Priežu mežs, Gaujas krasts • 20 min braucienā no Rīgas</span>
+          </div>
+        </div>
+        <div class="quick-metrics">
+          <div class="metric-box">
+            <strong>45 €</strong>
+            <small>Numuriņi no</small>
+          </div>
+          <div class="metric-box">
+            <strong>800 €</strong>
+            <small>Viss komplekss</small>
+          </div>
+          <div class="metric-box">
+            <strong>50</strong>
+            <small>Viesi nakšņošanai</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Quick Booking Bar -->
+  <div class="container quick-bar-wrap">
+    <div class="quick-bar">
+      <div class="field">
+        <label for="quickObject">Ko vēlaties rezervēt?</label>
+        <select id="quickObject">
+          <option value="complex">Viss komplekss svinībām (līdz 50 pers.) — 800 €</option>
+          <option value="pirts">Pirts māja ar baseinu un kamīnzāli — 350 €</option>
+          <option value="room3">Viesu nama 3-vietīgs numuriņš — 45 €</option>
+          <option value="lux">Jaunlaulāto lukss ar burbuļvannu — 65 €</option>
+          <option value="melna">Melnā pirts + Kubls pie Gaujas — 190 €</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="quickGuests">Viesu skaits</label>
+        <input id="quickGuests" type="number" min="2" max="50" value="24" />
+      </div>
+      <div class="field">
+        <label>Izvēlētais datums</label>
+        <input id="quickDateDisplay" type="text" readonly value="Izvēlies kalendārā ↓" />
+      </div>
+      <a class="btn btn-accent" href="#kalendars">Skatīt kalendāru →</a>
+    </div>
+  </div>
+
+  <!-- 3 Visual Design Sketches Gallery -->
+  <section id="skices" class="sketches-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="addon-pill">🎨 3 modernas koncepcijas www.labapirts.lv</span>
+          <h2>Izvēlieties savu iecienītāko dizaina virzienu</h2>
+        </div>
+        <p>Uzklikšķiniet uz jebkuras skices, lai apskatītu to pilnā izmērā, vai nospiediet „Pārslēgt šo stilu”, lai redzētu krāsu noskaņu dzīvajā visā lapā.</p>
+      </div>
+
+      <div class="sketches-grid">
+        <article class="sketch-card">
+          <div class="sketch-thumb-wrap" data-lightbox-src="./skice-1-dabas-siltums.jpg" data-lightbox-title="Skice Nr. 1 — Gaujas Dabas Siltums (Nordic Nature &amp; Warm Boutique)">
+            <img src="./skice-1-dabas-siltums.jpg" alt="Skice 1 — Gaujas Dabas Siltums" loading="eager" />
+            <span class="zoom-hint">🔍 Palielināt</span>
+          </div>
+          <div class="sketch-info">
+            <h3>1. Gaujas Dabas Siltums</h3>
+            <p>Dziļš meža zaļais, silts lina fons un dzintara akcenti. Eleganti izceļ kāzas, dabas mieru un autentisko pirts pieredzi.</p>
+            <div class="sketch-actions">
+              <button type="button" class="btn btn-accent btn-sm" data-set-theme="nature">Pārslēgt šo stilu</button>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--text);border-color:var(--border);" data-lightbox-src="./skice-1-dabas-siltums.jpg" data-lightbox-title="Skice Nr. 1 — Gaujas Dabas Siltums">Skatīt lielu</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sketch-card">
+          <div class="sketch-thumb-wrap" data-lightbox-src="./skice-2-zimola-evolucija.jpg" data-lightbox-title="Skice Nr. 2 — Mūsdienīgā Laba Pirts (Zīmola evolūcija ar dzintara akcentu)">
+            <img src="./skice-2-zimola-evolucija.jpg" alt="Skice 2 — Mūsdienīgā Laba Pirts" loading="eager" />
+            <span class="zoom-hint">🔍 Palielināt</span>
+          </div>
+          <div class="sketch-info">
+            <h3>2. Mūsdienīgā Laba Pirts</h3>
+            <p>Gaišs, uzticams dizains, kas saglabā zīmola silto medus/dzintara toni kā modernu akcentu, ar klikšķināmu tālruni un foto kolāžu.</p>
+            <div class="sketch-actions">
+              <button type="button" class="btn btn-accent btn-sm" data-set-theme="brand">Pārslēgt šo stilu</button>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--text);border-color:var(--border);" data-lightbox-src="./skice-2-zimola-evolucija.jpg" data-lightbox-title="Skice Nr. 2 — Mūsdienīgā Laba Pirts">Skatīt lielu</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sketch-card">
+          <div class="sketch-thumb-wrap" data-lightbox-src="./skice-3-atra-rezervacija.jpg" data-lightbox-title="Skice Nr. 3 — Kūrorts &amp; Ātrā Rezervācija (Booking-First pieredze)">
+            <img src="./skice-3-atra-rezervacija.jpg" alt="Skice 3 — Kūrorts un Ātrā Rezervācija" loading="eager" />
+            <span class="zoom-hint">🔍 Palielināt</span>
+          </div>
+          <div class="sketch-info">
+            <h3>3. Kūrorts &amp; Ātrā Rezervācija</h3>
+            <p>Boutique viesu nama stils ar uzreiz redzamu pieejamības joslu, pasākumu filtriem un pilnvērtīgu rezervācijas kalendāru.</p>
+            <div class="sketch-actions">
+              <button type="button" class="btn btn-accent btn-sm" data-set-theme="resort">Pārslēgt šo stilu</button>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--text);border-color:var(--border);" data-lightbox-src="./skice-3-atra-rezervacija.jpg" data-lightbox-title="Skice Nr. 3 — Kūrorts un Ātrā Rezervācija">Skatīt lielu</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offerings -->
+  <section id="piedavajums">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Četras atpūtas zonas vienā kompleksā</h2>
+        </div>
+        <p>Izīrējiet visu teritoriju kāzām un jubilejām vai izvēlieties atsevišķus numuriņus, pirti un kublu mierīgam vakaram darba dienās un ziemas sezonā.</p>
+      </div>
+
+      <div class="cards-4">
+        <article class="card">
+          <div class="card-media m-pirts">
+            <span class="card-tag">Svinībām &amp; baseins</span>
+            <span class="card-price">Līdz 50 pers.</span>
+          </div>
+          <div class="card-body">
+            <h3>Pirts māja</h3>
+            <p>100 m² svinību zāle, mājīga kamīnzāle ar virtuvi, slapjā lauku pirts, iekštelpu baseins un guļamistaba.</p>
+            <div class="card-meta">Kāzas • Jubilejas • Korporatīvie</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media m-viesu">
+            <span class="card-tag">8 numuriņi + bēniņi</span>
+            <span class="card-price">No 45 € / nakts</span>
+          </div>
+          <div class="card-body">
+            <h3>Viesu nams</h3>
+            <p>Individuāli iekārtotas istabas ar dušu un WC, jaunlaulāto lukss ar burbuļvannu (65 €) un Pompeji picu krāsns.</p>
+            <div class="card-meta">44 gultasvietas + papildvietas</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media m-melna">
+            <span class="card-tag">Etnogrāfiska pieredze</span>
+            <span class="card-price">Autentiska</span>
+          </div>
+          <div class="card-body">
+            <h3>Melnā pirts</h3>
+            <p>Sena latviešu dūmu pirts bez skursteņa ar tiešu akmeņu kurināšanu — neatkārtojamam pirts rituālam un aromātam.</p>
+            <div class="card-meta">Īstam pirts baudījumam</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media m-kubls">
+            <span class="card-tag">Gaujas krastā</span>
+            <span class="card-price">Visu gadu</span>
+          </div>
+          <div class="card-body">
+            <h3>Karstais kubls</h3>
+            <p>Ar malku kurināms āra kubls pie pašas Gaujas — baudāms zem zvaigznēm gan vasarā, gan ziemas salā.</p>
+            <div class="card-meta">Volejbols • Laivu noma 20 €</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Booking Calendar Demo -->
+  <section id="kalendars" class="booking-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="addon-pill">✨ Papildfunkcijas demonstrācija (2. piedāvājuma variants)</span>
+          <h2>Pieejamības un rezervācijas kalendārs</h2>
+        </div>
+        <p>Klients redz brīvos datumus, izvēlas objektu un papildpakalpojumus, uzreiz redz orientējošo cenu un nosūta pieteikumu — Ilze saņem ziņu un apstiprina ar 1 klikšķi.</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="panel">
+          <div class="cal-header">
+            <h3 id="monthLabel">Jūlijs 2026</h3>
+            <div class="cal-nav">
+              <button type="button" id="prevMonth" aria-label="Iepriekšējais mēnesis">←</button>
+              <button type="button" id="nextMonth" aria-label="Nākamais mēnesis">→</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>P</span><span>O</span><span>T</span><span>C</span><span>Pk</span><span>S</span><span>Sv</span>
+          </div>
+          <div class="cal-days" id="calendarDays"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><i class="dot dot-free"></i> Brīvs datums</span>
+            <span class="legend-item"><i class="dot dot-busy"></i> Aizņemts</span>
+            <span class="legend-item"><i class="dot dot-sel"></i> Jūsu izvēle</span>
+          </div>
+        </div>
+
+        <form class="panel" id="bookingForm">
+          <h3 style="margin-bottom: 14px;">Rezervācijas pieprasījums</h3>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="bookingObject">Izvēlētais objekts</label>
+            <select id="bookingObject">
+              <option value="complex" data-price="800">Viss komplekss svinībām (līdz 50 pers.) — 800 €</option>
+              <option value="pirts" data-price="350">Pirts māja ar baseinu un kamīnzāli — 350 €</option>
+              <option value="room3" data-price="45">3-vietīgs numuriņš (Viesu nams) — 45 €</option>
+              <option value="room4" data-price="50">4-vietīgs ģimenes numuriņš — 50 €</option>
+              <option value="lux" data-price="65">Jaunlaulāto lukss ar burbuļvannu — 65 €</option>
+              <option value="melna" data-price="190">Melnā pirts + Kubls vakaram — 190 €</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom: 12px;">
+            <div class="field">
+              <label for="guestName">Jūsu vārds</label>
+              <input id="guestName" type="text" placeholder="piem., Jānis Bērziņš" required />
+            </div>
+            <div class="field">
+              <label for="guestPhone">Tālrunis / WhatsApp</label>
+              <input id="guestPhone" type="tel" placeholder="+371 2XXXXXXX" required />
+            </div>
+          </div>
+
+          <label style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Papildpakalpojumi (pēc izvēles)</label>
+          <div class="extras-list">
+            <label class="extra-check"><input type="checkbox" class="extra-cb" value="90" data-name="Karstais kubls" /> Karstais kubls (+90 €)</label>
+            <label class="extra-check"><input type="checkbox" class="extra-cb" value="110" data-name="Melnā pirts" /> Melnā pirts (+110 €)</label>
+            <label class="extra-check"><input type="checkbox" class="extra-cb" value="60" data-name="Pompeji picu krāsns" /> Picu krāsns (+60 €)</label>
+            <label class="extra-check"><input type="checkbox" class="extra-cb" value="20" data-name="Laivu noma" /> Laivu noma (+20 €)</label>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row"><span>Izvēlētais datums:</span><strong id="sumDate">18. Jūlijs 2026</strong></div>
+            <div class="summary-row"><span>Pamatpakalpojums:</span><strong id="sumBase">800 €</strong></div>
+            <div class="summary-row"><span>Papildpakalpojumi:</span><strong id="sumExtras">0 €</strong></div>
+            <div class="summary-total"><span>Orientējošā summa:</span><span id="sumTotal">800 €</span></div>
+          </div>
+
+          <button type="submit" class="btn btn-accent" style="width:100%; padding:14px;">Nosūtīt rezervācijas pieprasījumu Ilzei</button>
+          <div class="toast" id="bookingToast"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Skices pilnā izmēra priekšskatījums">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Aizvērt">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="kontakti">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>LABA PIRTS (SIA „B11”)</h4>
+          <p>Atpūtas komplekss priežu mežā Gaujas krastā — tikai 20 km no Rīgas. Svinībām, kāzām, pirts rituāliem un mierīgai atpūtai visu gadu.</p>
+        </div>
+        <div>
+          <h4>Kontakti</h4>
+          <a href="tel:+37129455225">📞 +371 29455225 (Ilze)</a>
+          <a href="mailto:Ilze@labapirts.lv">✉️ Ilze@labapirts.lv</a>
+          <a href="#">💬 Rakstīt WhatsApp</a>
+        </div>
+        <div>
+          <h4>Atrašanās vieta</h4>
+          <p>Bērzu gatve 11, Kadaga,<br/>Ādažu novads, LV-2103</p>
+          <a href="https://maps.google.com/?q=57.117144,24.341894" target="_blank" rel="noopener">📍 Atvērt Google Maps / Waze →</a>
+        </div>
+        <div>
+          <h4>Sociālie tīkli</h4>
+          <a href="https://www.instagram.com/labapirts/" target="_blank" rel="noopener">Instagram @labapirts</a>
+          <a href="https://www.facebook.com/labapirts.lv/" target="_blank" rel="noopener">Facebook /labapirts.lv</a>
+          <a href="#">Privātuma politika (GDPR)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Laba Pirts • SIA „B11”</span>
+        <span>Modernizācijas koncepta prototips (LV / EN / RU)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme switcher (top bar + sketch cards)
+    const heroTitles = {
+      nature: "Atpūtas komplekss un pirts rituāli Gaujas krastā",
+      brand: "Mierīga atpūta un neaizmirstamas svinības pie Gaujas",
+      resort: "Izbaudi dabu, pirti un mieru pie Gaujas — rezervē tiešsaistē"
+    };
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.setTheme;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.setTheme === theme);
+        });
+        document.getElementById('heroTitle').textContent = heroTitles[theme];
+      });
+    });
+
+    // Lightbox for 3 design sketches
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('[data-lightbox-src]').forEach(el => {
+      el.addEventListener('click', () => {
+        lightboxImg.src = el.dataset.lightboxSrc;
+        lightboxImg.alt = el.dataset.lightboxTitle || '';
+        lightboxCaption.textContent = el.dataset.lightboxTitle || '';
+        lightbox.classList.add('open');
+      });
+    });
+    const closeLightbox = () => lightbox.classList.remove('open');
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Interactive Booking Calendar
+    const months = [
+      { name: "Jūlijs 2026", days: 31, offset: 2, booked: [3, 4, 10, 11, 12, 17, 24, 25] },
+      { name: "Augusts 2026", days: 31, offset: 5, booked: [1, 7, 8, 14, 15, 21, 22, 29] },
+      { name: "Septembris 2026", days: 30, offset: 1, booked: [5, 12, 19] }
+    ];
+    let currentMonth = 0;
+    let selectedDay = 18;
+
+    const monthLabel = document.getElementById('monthLabel');
+    const calendarDays = document.getElementById('calendarDays');
+    const sumDate = document.getElementById('sumDate');
+    const quickDateDisplay = document.getElementById('quickDateDisplay');
+    const quickObject = document.getElementById('quickObject');
+    const bookingObject = document.getElementById('bookingObject');
+
+    function renderCalendar() {
+      const m = months[currentMonth];
+      monthLabel.textContent = m.name;
+      calendarDays.innerHTML = "";
+      for (let i = 0; i < m.offset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day empty';
+        calendarDays.appendChild(empty);
+      }
+      for (let d = 1; d <= m.days; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = d;
+        const isBooked = m.booked.includes(d);
+        btn.className = 'day ' + (isBooked ? 'booked' : 'available');
+        if (!isBooked && d === selectedDay) btn.classList.add('selected');
+        if (!isBooked) {
+          btn.addEventListener('click', () => {
+            selectedDay = d;
+            renderCalendar();
+            updateSummary();
+          });
+        }
+        calendarDays.appendChild(btn);
+      }
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const m = months[currentMonth];
+      const opt = bookingObject.options[bookingObject.selectedIndex];
+      const base = Number(opt.dataset.price || 0);
+      let extras = 0;
+      document.querySelectorAll('.extra-cb:checked').forEach(cb => extras += Number(cb.value));
+      const dateStr = `${selectedDay}. ${m.name}`;
+      sumDate.textContent = dateStr;
+      quickDateDisplay.value = dateStr;
+      document.getElementById('sumBase').textContent = `${base} €`;
+      document.getElementById('sumExtras').textContent = `${extras} €`;
+      document.getElementById('sumTotal').textContent = `${base + extras} €`;
+    }
+
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      currentMonth = (currentMonth - 1 + months.length) % months.length;
+      selectedDay = months[currentMonth].booked.includes(15) ? 16 : 15;
+      renderCalendar();
+    });
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      currentMonth = (currentMonth + 1) % months.length;
+      selectedDay = months[currentMonth].booked.includes(15) ? 16 : 15;
+      renderCalendar();
+    });
+    quickObject.addEventListener('change', () => {
+      bookingObject.value = quickObject.value;
+      updateSummary();
+    });
+    bookingObject.addEventListener('change', updateSummary);
+    document.querySelectorAll('.extra-cb').forEach(cb => cb.addEventListener('change', updateSummary));
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim() || "Viesis";
+      const total = document.getElementById('sumTotal').textContent;
+      const toast = document.getElementById('bookingToast');
+      toast.textContent = `✅ Paldies, ${name}! Pieprasījums datumam ${sumDate.textContent} (${total}) nosūtīts — demo režīmā Ilze šeit saņemtu tūlītēju e-pastu / WhatsApp apstiprināšanai ar 1 klikšķi.`;
+      toast.classList.add('show');
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>
